@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tapovan — Automated Core Tests</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #141210;
+      color: #f4ead8;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    h1 { color: #e6b355; margin-top: 0; }
+    .summary {
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #221d19;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .pass { color: #7fdc88; }
+    .fail { color: #ff7a7a; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Tapovan — Core Module Verification</h1>
+  <div id="summary" class="summary">Running tests…</div>
+  <ul id="results"></ul>
+
+  <script type="module">
+    import { runCoreTests } from './core.test.js';
+
+    const report = runCoreTests();
+    window.__TEST_RESULTS__ = report;
+
+    const summaryEl = document.getElementById('summary');
+    summaryEl.textContent = `${report.passed} / ${report.total} tests passed (${report.failed} failed)`;
+    summaryEl.className = `summary ${report.failed === 0 ? 'pass' : 'fail'}`;
+
+    const listEl = document.getElementById('results');
+    for (const r of report.results) {
+      const li = document.createElement('li');
+      li.className = r.ok ? 'pass' : 'fail';
+      li.textContent = r.ok ? `PASS: ${r.name}` : `FAIL: ${r.name} — ${r.error}`;
+      listEl.appendChild(li);
+    }
+  </script>
+</body>
+</html>
+
