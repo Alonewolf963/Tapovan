@@ -20,3 +20,4 @@ A **100% code-generated 3D third-person browser game** built with Three.js ES mo
 - **Server (recommended)**: Run `python serve.py` (or double-click `start-game.bat`) and open `http://127.0.0.1:8080/index.html`.
 - **Single-file offline launcher**: Open `tapovan-standalone.html` directly in Chrome.
 - **Automated Core Tests**: Open `http://127.0.0.1:8080/tests/testRunner.html`.
+
